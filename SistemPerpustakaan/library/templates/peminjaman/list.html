@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+<h2>Data Peminjaman</h2>
+
+<a href="{% url 'peminjaman_create' %}"
+class="btn btn-primary">
+
+Tambah Peminjaman
+
+</a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+<thead>
+
+<tr>
+
+<th>No</th>
+<th>Anggota</th>
+<th>Buku</th>
+<th>Tanggal Pinjam</th>
+<th>Tanggal Kembali</th>
+<th>Status</th>
+<th>Denda</th>
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for item in data %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ item.anggota.nama }}</td>
+
+<td>{{ item.buku.judul }}</td>
+
+<td>{{ item.tanggal_pinjam }}</td>
+
+<td>{{ item.tanggal_kembali }}</td>
+
+<td>{{ item.status }}</td>
+
+<td>Rp {{ item.denda }}</td>
+
+<td>
+
+<a
+href="{% url 'peminjaman_update' item.id %}"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a
+href="{% url 'peminjaman_delete' item.id %}"
+class="btn btn-danger btn-sm">
+
+Hapus
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="8"
+class="text-center">
+
+Belum ada data peminjaman
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

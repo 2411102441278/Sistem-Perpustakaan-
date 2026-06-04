@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+<form method="get" class="mb-3">
+
+<div class="input-group">
+
+<input
+type="text"
+name="q"
+class="form-control"
+placeholder="Cari judul buku">
+
+<button
+class="btn btn-primary">
+
+Cari
+
+</button>
+
+</div>
+
+</form>
+
+<a href="{% url 'buku_create' %}"
+class="btn btn-primary">
+
+Tambah Buku
+
+</a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>Cover</th>
+<th>Judul</th>
+<th>Penulis</th>
+<th>Penerbit</th>
+<th>Tahun</th>
+<th>Stok</th>
+<th>Aksi</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for item in data %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>
+
+{% if item.cover %}
+
+<img
+src="{{ item.cover.url }}"
+width="80">
+
+{% endif %}
+
+</td>
+
+<td>{{ item.judul }}</td>
+
+<td>{{ item.penulis }}</td>
+
+<td>{{ item.penerbit }}</td>
+
+<td>{{ item.tahun }}</td>
+
+<td>{{ item.stok }}</td>
+
+<td>
+
+<a
+href="{% url 'buku_update' item.id %}"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a
+href="{% url 'buku_delete' item.id %}"
+class="btn btn-danger btn-sm">
+
+Hapus
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="8"
+class="text-center">
+
+Belum ada data buku
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

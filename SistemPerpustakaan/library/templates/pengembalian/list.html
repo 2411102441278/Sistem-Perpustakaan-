@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+<h2>Data Pengembalian</h2>
+
+<a href="{% url 'pengembalian_create' %}"
+class="btn btn-primary">
+
+Tambah Pengembalian
+
+</a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+<thead>
+
+<tr>
+
+<th>No</th>
+<th>Buku</th>
+<th>Anggota</th>
+<th>Tanggal Kembali</th>
+<th>Denda</th>
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for item in data %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ item.peminjaman.buku.judul }}</td>
+
+<td>{{ item.peminjaman.anggota.nama }}</td>
+
+<td>{{ item.tanggal_dikembalikan }}</td>
+
+<td>Rp {{ item.total_denda }}</td>
+
+<td>
+
+<a
+href="{% url 'pengembalian_delete' item.id %}"
+class="btn btn-danger btn-sm">
+
+Hapus
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6"
+class="text-center">
+
+Belum ada data pengembalian
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

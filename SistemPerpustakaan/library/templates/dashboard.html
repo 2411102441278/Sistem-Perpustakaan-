@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+Dashboard Sistem Perpustakaan
+</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card text-bg-primary">
+
+<div class="card-body">
+
+<h1>{{ total_buku }}</h1>
+
+<p>Total Buku</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card text-bg-success">
+
+<div class="card-body">
+
+<h1>{{ total_anggota }}</h1>
+
+<p>Total Anggota</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card text-bg-warning">
+
+<div class="card-body">
+
+<h1>{{ total_peminjaman }}</h1>
+
+<p>Total Peminjaman</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card text-bg-danger">
+
+<div class="card-body">
+
+<h1>{{ total_pengembalian }}</h1>
+
+<p>Total Pengembalian</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card mt-4">
+
+<div class="card-header">
+
+Informasi Sistem
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+Selamat datang di Sistem Informasi Perpustakaan.
+
+Gunakan menu di sebelah kiri untuk mengelola data buku,
+anggota, peminjaman dan pengembalian.
+
+</p>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+<div class="col-md-3">
+
+<div class="card text-bg-info">
+
+<div class="card-body">
+
+<h1>
+Rp {{ total_denda }}
+</h1>
+
+<p>Total Denda</p>
+
+</div>
+
+</div>
+
+</div>

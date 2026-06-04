@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+<div class="card-body">
+
+<h4>
+
+Yakin ingin menghapus data pengembalian?
+
+</h4>
+
+<form method="post">
+
+{% csrf_token %}
+
+<button
+type="submit"
+class="btn btn-danger">
+
+Ya Hapus
+
+</button>
+
+<a
+href="{% url 'pengembalian_list' %}"
+class="btn btn-secondary">
+
+Batal
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}
